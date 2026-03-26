@@ -2,26 +2,160 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================
+   PIERRE NATURELLE TUNISIENNE — Styles globaux
+   Design System "Minéral Luxe"
+   ============================================ */
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --stone-dark: #1a1612;
+    --stone-mid: #2e2820;
+    --stone-warm: #3d3228;
+    --travertin: #c9a96e;
+    --travertin-light: #e8d5b0;
+    --travertin-pale: #f5ede0;
+    --marble-grey: #8a8680;
+    --marble-light: #d4d0cb;
+    --offwhite: #faf8f5;
+    --accent: #b8860b;
+    --text-main: #f0ebe3;
+    --text-muted: #9a9188;
+    --border: rgba(201, 169, 110, 0.2);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--stone-dark);
+    color: var(--text-main);
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Sélection de texte aux couleurs du site */
+  ::selection {
+    background: rgba(201, 169, 110, 0.3);
+    color: var(--offwhite);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Conteneur principal */
+  .container-page {
+    @apply mx-auto w-full max-w-[1400px] px-[5%] lg:px-[10%];
+  }
+
+  /* Bordures en bas de section */
+  .section-border {
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Bouton primaire — doré */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-4 font-body text-sm font-medium tracking-wide uppercase transition-all duration-300;
+    background: var(--travertin);
+    color: var(--stone-dark);
+    letter-spacing: 0.1em;
+  }
+  .btn-primary:hover {
+    background: var(--travertin-light);
+    transform: translateY(-1px);
+  }
+
+  /* Bouton secondaire — bordure dorée */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-8 py-4 font-body text-sm font-medium tracking-wide uppercase transition-all duration-300;
+    background: transparent;
+    color: var(--travertin);
+    border: 1px solid var(--travertin);
+    letter-spacing: 0.1em;
+  }
+  .btn-secondary:hover {
+    background: rgba(201, 169, 110, 0.1);
+    transform: translateY(-1px);
+  }
+
+  /* Label monospace */
+  .label-mono {
+    @apply font-mono text-[10px] uppercase tracking-[0.25em];
+    color: var(--travertin);
+  }
+
+  /* Card de base */
+  .card-base {
+    background: var(--stone-mid);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  /* ─── Prose pour les articles du blog ─── */
+  .prose-pierre {
+    @apply text-[15px] leading-[1.85] text-[var(--text-main)];
+  }
+
+  .prose-pierre h2 {
+    @apply font-display text-display-sm font-light text-travertin-light mt-12 mb-5;
+  }
+
+  .prose-pierre h2:first-child {
+    @apply mt-0;
+  }
+
+  .prose-pierre h3 {
+    @apply font-display text-[20px] font-light text-travertin mt-8 mb-4;
+  }
+
+  .prose-pierre p {
+    @apply mb-5 text-[var(--text-main)];
+  }
+
+  .prose-pierre ul {
+    @apply mb-6 ml-1 list-none space-y-3;
+  }
+
+  .prose-pierre li {
+    @apply relative pl-5 text-[var(--text-main)];
+  }
+
+  .prose-pierre li::before {
+    content: "";
+    @apply absolute left-0 top-[11px] h-[5px] w-[5px] rounded-full;
+    background: var(--travertin);
+  }
+
+  .prose-pierre strong {
+    @apply font-medium text-travertin-light;
+  }
+
+  .prose-pierre a {
+    @apply text-travertin underline underline-offset-4 decoration-travertin/30 transition-colors duration-200;
+  }
+
+  .prose-pierre a:hover {
+    @apply text-travertin-light decoration-travertin/60;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Gradient de fond pour les sections paires */
+  .bg-section-alt {
+    background: rgba(255, 255, 255, 0.01);
   }
 }
